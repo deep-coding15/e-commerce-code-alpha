@@ -8,6 +8,8 @@ const connectDB = require('./config/database');
 var indexRouter = require('./routes/index');
 //var usersRouter = require('./routes/users');
 const productRoutes = require('./routes/productsRoutes');
+const userRoutes = require('./routes/usersRoutes');
+const orderRoutes = require('./routes/ordersRoutes');
 var app = express();
 
 // view engine setup
@@ -26,7 +28,10 @@ connectDB();
 
 // Routes API
 app.use('/', indexRouter);
+app.use('/api', indexRouter);
 app.use('/api/product', productRoutes); // Principale path for products
+app.use('/api/user', userRoutes); // Principale path for user
+app.use('/api/order', orderRoutes); // Principale path for order
 
 // catch 404 and forward to error handler
 app.use(function(req, res, next) {
