@@ -13,8 +13,8 @@ const orderRoutes = require('./routes/ordersRoutes');
 var app = express();
 
 // view engine setup
-app.set('views', path.join(__dirname, 'views'));
-app.set('view engine', 'ejs');
+app.set("view engine", "ejs");
+app.set("views", path.join(__dirname, "views"));
 
 app.use(logger('dev'));
 app.use(express.json());
@@ -26,12 +26,18 @@ app.use(express.static(path.join(__dirname, 'public')));
 // Connexion MongoDB
 connectDB();
 
+app.get('/test-products', (req, res) => {
+  res.send("Route test OK");
+});
+
 // Routes API
 app.use('/', indexRouter);
 app.use('/api', indexRouter);
-app.use('/api/product', productRoutes); // Principale path for products
+app.use('/products', productRoutes); // Page HTML
+app.use('/api/products', productRoutes); // API JSON
 app.use('/api/user', userRoutes); // Principale path for user
 app.use('/api/order', orderRoutes); // Principale path for order
+//app.use('/products', )
 
 // catch 404 and forward to error handler
 app.use(function(req, res, next) {

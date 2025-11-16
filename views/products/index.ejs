@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>
+        <%= title %>
+    </title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6fa;
+        }
+
+        /* Header */
+        header {
+            background: #fff;
+            padding: 12px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e5e5e5;
+        }
+
+        header nav a {
+            margin: 0 15px;
+            color: #333;
+            font-size: 15px;
+            text-decoration: none;
+        }
+
+        header nav a:hover {
+            color: #0d6efd;
+        }
+
+        .cart {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 30px 40px;
+        }
+
+        .hero h2 {
+            margin: 5px 0;
+        }
+
+        .hero p {
+            color: #555;
+            margin-top: -5px;
+        }
+
+        /* Product grid */
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            padding: 20px 40px;
+            gap: 25px;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 15px 18px;
+        }
+
+        .title {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .desc {
+            color: #666;
+            font-size: 14px;
+            margin: 8px 0 10px;
+            height: 60px;
+        }
+
+        .price {
+            color: #0d6efd;
+            font-weight: bold;
+            font-size: 17px;
+        }
+
+        .stock {
+            float: right;
+            color: #555;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #0d6efd;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            border-radius: 6px;
+            margin-top: 12px;
+            font-size: 15px;
+        }
+
+        button i {
+            margin-right: 6px;
+        }
+
+        button:hover {
+            background: #0b5ed7;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">
+            <i class="fa fa-store"></i> <strong>Ma Boutique</strong>
+        </div>
+        <nav>
+            <a href="#"><i class="fa fa-home"></i> Accueil</a>
+            <a href="#"><i class="fa fa-box"></i> Mes Commandes</a>
+        </nav>
+        <div class="cart">
+            Bonjour, hello
+            <a href="#"><i class="fa fa-shopping-cart"></i> Panier</a>
+        </div>
+    </header>
+
+    <div class="hero">
+        <h2>Bienvenue hello dans notre boutique</h2>
+        <p>Découvrez nos produits électroniques de qualité</p>
+    </div>
+
+    <div class="products">
+        <% if (products.length === 0) { %>
+            <p>Aucun produit disponible</p>
+            <% } else { %>
+                <% products.forEach(product=> { %>
+                    <!-- Produit 1 -->
+                    <div class="card">
+                        <img src="https://images.pexels.com/photos/374777/pexels-photo-374777.jpeg" alt="Casque">
+                        <div class="card-content">
+                            <div class="title">
+                                <%= product.name %>
+                            </div>
+                            <div class="desc">
+                                <%= product.description %>
+                            </div>
+                            <div>
+                                <span class="price">
+                                    <%= product.price %>
+                                        <%= product.currency %>
+                                </span>
+                                <span class="stock">Stock: <%= product.stock %></span>
+                            </div>
+                            <button onclick="addToCart('Casque Sans Fil')">
+                                <i class="fa fa-cart-plus"></i> Ajouter au panier
+                            </button>
+                        </div>
+                    </div>
+
+                    <% }); }%>
+
+                        <!-- Produit 2 -->
+                        <!-- <div class="card">
+                            <img src="https://images.pexels.com/photos/437036/pexels-photo-437036.jpeg" alt="Montre">
+                            <div class="card-content">
+                                <div class="title">Montre Connectée</div>
+                                <div class="desc">Montre intelligente avec suivi santé, fréquence cardiaque et GPS.
+                                </div>
+                                <div>
+                                    <span class="price">199.99 €</span>
+                                    <span class="stock">Stock: 8</span>
+                                </div>
+                                <button onclick="addToCart('Montre Connectée')">
+                                    <i class="fa fa-cart-plus"></i> Ajouter au panier
+                                </button>
+                            </div>
+                        </div> -->
+
+                        <!-- Produit 3 -->
+                        <!-- <div class="card">
+                            <img src="https://images.pexels.com/photos/18105/pexels-photo.jpg" alt="Laptop">
+                            <div class="card-content">
+                                <div class="title">Ordinateur Portable</div>
+                                <div class="desc">Laptop puissant pour travail et divertissement. Processeur dernière
+                                    génération.</div>
+                                <div>
+                                    <span class="price">999.99 €</span>
+                                    <span class="stock">Stock: 5</span>
+                                </div>
+                                <button onclick="addToCart('Ordinateur Portable')">
+                                    <i class="fa fa-cart-plus"></i> Ajouter au panier
+                                </button>
+                            </div>
+                        </div> -->
+
+                        <!-- Produit 4 -->
+                        <!-- <div class="card">
+                            <img src="https://images.pexels.com/photos/51383/photo-camera-subject-photographer-51383.jpeg"
+                                alt="Appareil Photo">
+                            <div class="card-content">
+                                <div class="title">Appareil Photo</div>
+                                <div class="desc">Caméra professionnelle haute résolution. Vidéo 4K, stabilisation.
+                                </div>
+                                <div>
+                                    <span class="price">649.99 €</span>
+                                    <span class="stock">Stock: 12</span>
+                                </div>
+                                <button onclick="addToCart('Appareil Photo')">
+                                    <i class="fa fa-cart-plus"></i> Ajouter au panier
+                                </button>
+                            </div>
+                        </div> -->
+
+                        <!-- Produit 5 -->
+                        <!-- <div class="card">
+                            <img src="https://images.pexels.com/photos/930530/pexels-photo-930530.jpeg"
+                                alt="Smartphone">
+                            <div class="card-content">
+                                <div class="title">Smartphone</div>
+                                <div class="desc">Écran OLED 5G, triple caméra 48MP, charge rapide.</div>
+                                <div>
+                                    <span class="price">799.99 €</span>
+                                    <span class="stock">Stock: 20</span>
+                                </div>
+                                <button onclick="addToCart('Smartphone')">
+                                    <i class="fa fa-cart-plus"></i> Ajouter au panier
+                                </button>
+                            </div>
+                        </div> -->
+
+                        <!-- Produit 6 -->
+                        <!-- <div class="card">
+                            <img src="https://images.pexels.com/photos/5082581/pexels-photo-5082581.jpeg"
+                                alt="Tablette">
+                            <div class="card-content">
+                                <div class="title">Tablette</div>
+                                <div class="desc">Tablette légère avec stylet inclus. Idéale pour créativité et études.
+                                </div>
+                                <div>
+                                    <span class="price">449.99 €</span>
+                                    <span class="stock">Stock: 10</span>
+                                </div>
+                                <button onclick="addToCart('Tablette')">
+                                    <i class="fa fa-cart-plus"></i> Ajouter au panier
+                                </button>
+                            </div>
+                        </div> -->
+
+    </div>
+
+    <script>
+        function addToCart(product) {
+            alert(product + " ajouté au panier !");
+        }
+    </script>
+
+</body>
+
+</html>

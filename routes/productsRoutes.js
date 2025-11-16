@@ -1,8 +1,23 @@
 const express = require('express');
 const productRouter = express.Router();
-const {createProduct, getAllProducts, getProductById, updateProduct, deleteProduct} = require('../controllers/productController');
+const {
+    createProduct,
+    insertMany,
+    getAllProducts,
+    listProducts,
+    getProductById,
+    updateProduct,
+    deleteProduct
+} = require('../controllers/productController');
 
-productRouter.get('/', getAllProducts);
+// Page HTML
+productRouter.get("/", listProducts);
+
+// API
+productRouter.get("/all", getAllProducts); // api/products/all
+
+productRouter.put('/many', insertMany);
+
 productRouter.post('/', createProduct);
 productRouter.get('/:id', getProductById);
 productRouter.put('/:id', updateProduct);

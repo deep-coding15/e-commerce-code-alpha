@@ -12,5 +12,8 @@ const productSchema = new mongoose.Schema({
     modifiedAt: { type: Date, default: Date.now },
     deletedAt: { type: Date, default: null }
 });
+productSchema.methods.verifyPrice = (price) => {
+    this.price = (this.price > 0) ? price : 0;
+}
 
 module.exports = mongoose.model('Product', productSchema);
