@@ -7,10 +7,21 @@ const {
     deleteProduct
 } = require("../services/ProductService");
 
+const { fetchAllCommandesProductsByUserId } = require("../services/OrderService");
 // API → JSON
 exports.getAllProducts = async (req, res) => {
     try {
         const products = await fetchAllProducts();
+        res.json(products);
+    }
+    catch (error) {
+        res.status(500).json({ message: error.message });
+    }
+};
+
+exports.getAllCommandesProducts = async (req, res) => {
+    try {
+        const products = await fetchAllCommandesProductsByUserId(req.params.id);
         res.json(products);
     }
     catch (error) {
@@ -50,7 +61,7 @@ exports.insertMany = async (req, res) => {
     }
     catch (error) {
         res.status(400).json({ message: error.message });
-    }    
+    }
 };
 
 exports.getProductById = (req, res) => {

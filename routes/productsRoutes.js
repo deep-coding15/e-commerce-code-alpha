@@ -7,7 +7,8 @@ const {
     listProducts,
     getProductById,
     updateProduct,
-    deleteProduct
+    deleteProduct,
+    getAllCommandesProducts
 } = require('../controllers/productController');
 
 // Page HTML
@@ -15,7 +16,9 @@ productRouter.get("/", listProducts);
 
 // API
 productRouter.get("/all", getAllProducts); // api/products/all
+productRouter.get('/commandes', getAllCommandesProducts);
 
+// Inserer plusiers produits
 productRouter.put('/many', insertMany);
 
 productRouter.post('/', createProduct);
