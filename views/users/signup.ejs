@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Connexion - Ma Boutique E-commerce</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="box">
+
+            <div class="icon-wrapper">
+                <div class="icon">🏬</div>
+            </div>
+
+            <h2 class="title">Ma Boutique E-commerce</h2>
+            <p class="subtitle">Connectez-vous pour commencer vos achats</p>
+
+            <!-- Onglets -->
+            <div class="tabs">
+                <button class="tab active" onclick="showForm('login')">Connexion</button>
+                <button class="tab" onclick="showForm('signup')">Inscription</button>
+            </div>
+
+            <!-- FORMULAIRE INSCRIPTION -->
+            <div class="form-box hidden" id="signup-form">
+
+                <h3>Inscription</h3>
+                <p>Créez votre compte pour commencer vos achats</p>
+                <form action="/signup" method="post">
+                    <label>Noms *</label>
+                    <div class="input-group">
+                        <span class="icon-input">👤</span>
+                        <input type="text" name="lastname" placeholder="Entrez vos noms">
+                    </div>
+
+                    <label>Prenoms </label>
+                    <div class="input-group">
+                        <span class="icon-input">👤</span>
+                        <input type="text" name="firstname" placeholder="Entrez vos prenoms">
+                    </div>
+
+                    <label>Email</label>
+                    <div class="input-group">
+                        <span class="icon-input">📧</span>
+                        <input type="email" name="email" placeholder="exemple@email.com">
+                    </div>
+
+                    <label>Mot de passe</label>
+                    <div class="input-group">
+                        <span class="icon-input">🔒</span>
+                        <input type="password" name="password" placeholder="Créer un mot de passe">
+                    </div>
+
+                    <label>Confirmer le mot de passe</label>
+                    <div class="input-group">
+                        <span class="icon-input">🔒</span>
+                        <input type="password" name="password-confirmed" placeholder="Confirmez votre mot de passe">
+                    </div>
+
+                    <button class="btn" name="signup">Créer un compte</button>
+                </form>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function showForm(type) {
+            const loginForm = document.getElementById("login-form");
+            const signupForm = document.getElementById("signup-form");
+            const tabs = document.querySelectorAll(".tab");
+
+            if (type === "login") {
+                loginForm.classList.remove("hidden");
+                signupForm.classList.add("hidden");
+                tabs[0].classList.add("active");
+                tabs[1].classList.remove("active");
+            } else {
+                signupForm.classList.remove("hidden");
+                loginForm.classList.add("hidden");
+                tabs[1].classList.add("active");
+                tabs[0].classList.remove("active");
+            }
+        }
+    </script>
+
+
+
+    </div>
+    </div>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #e7eeff;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 50vh;
+            margin-bottom: 5vh;
+            /* margin: auto; */
+        }
+
+        .box {
+            text-align: center;
+            width: 380px;
+            height: 200px;
+        }
+
+        .icon-wrapper {
+            margin-bottom: 10px;
+        }
+
+        .icon {
+            background: #0a57ff;
+            color: white;
+            font-size: 36px;
+            padding: 18px;
+            border-radius: 50%;
+            width: 70px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: auto;
+        }
+
+        .title {
+            margin: 10px 0 5px;
+            font-size: 20px;
+        }
+
+        .subtitle {
+            margin: 0 0 20px;
+            font-size: 14px;
+            color: #444;
+        }
+
+        .tabs {
+            display: flex;
+            background: #f1f1f1;
+            padding: 5px;
+            border-radius: 30px;
+            margin-bottom: 20px;
+        }
+
+        .tab {
+            flex: 1;
+            border: none;
+            background: transparent;
+            padding: 10px;
+            border-radius: 30px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .tab.active {
+            background: white;
+            font-weight: bold;
+        }
+
+        .form-box {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: left;
+        }
+
+        .form-box h3 {
+            margin-top: 0;
+        }
+
+        .input-group {
+            display: flex;
+            align-items: center;
+            background: #f3f3f3;
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+        }
+
+        .icon-input {
+            margin-right: 10px;
+            opacity: 0.7;
+        }
+
+        .input-group input {
+            border: none;
+            outline: none;
+            background: none;
+            flex: 1;
+        }
+
+        .btn {
+            width: 100%;
+            background: black;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+            margin-top: 5px;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        .demo-text {
+            text-align: center;
+            font-size: 12px;
+            margin-top: 15px;
+            color: #555;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</body>
+
+</html>

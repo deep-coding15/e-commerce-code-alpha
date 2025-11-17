@@ -1,9 +1,11 @@
 var express = require('express');
 var router = express.Router();
 
+var { listProducts } = require('../controllers/productController');
+var { login } = require('../controllers/userController');
 /* GET home page. */
-router.get('/', function(req, res, next) {
-  res.render('index', { title: 'Express' });
-});
+// Page HTML
+router.get("/login", login);
+router.get("/", listProducts);
 
 module.exports = router;

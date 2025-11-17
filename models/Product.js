@@ -15,5 +15,8 @@ const productSchema = new mongoose.Schema({
 productSchema.methods.verifyPrice = (price) => {
     this.price = (this.price > 0) ? price : 0;
 }
-
+// Le schema definit la structure des documents a stocker
+// Pour utiliser le schema, nous devons le convertir en model.
+// Un model est une classe qui permet d'interagir avec la base de données
+// C'est a travers le modèle qu'on peut effectuer les différentes opérations
 module.exports = mongoose.model('Product', productSchema);

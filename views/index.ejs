@@ -152,28 +152,35 @@
     </div>
 
     <div class="products">
-        <%% foreach(products as product) { %>
-            <!-- Produit 1 -->
-            <div class="card">
-                <img src="https://images.pexels.com/photos/374777/pexels-photo-374777.jpeg" alt="Casque">
-                <div class="card-content">
-                    <div class="title"><%% product['name'] %></div>
-                    <div class="desc">Casque audio sans fil avec réduction de bruit active. Autonomie de 30 heures.
+        <% if (products.length===0) { %>
+            <p>Aucun produit disponible</p>
+            <% } else { %>
+                <% products.forEach(product=> { %>
+                    <!-- Produit 1 -->
+                    <div class="card">
+                        <img src="https://images.pexels.com/photos/374777/pexels-photo-374777.jpeg" alt="Casque">
+                        <div class="card-content">
+                            <div class="title">
+                                <%% product['name'] %>
+                            </div>
+                            <div class="desc">Casque audio sans fil avec réduction de bruit active. Autonomie de 30
+                                heures.
+                            </div>
+                            <div>
+                                <span class="price">79.99 €</span>
+                                <span class="stock">Stock: 15</span>
+                            </div>
+                            <button onclick="addToCart('Casque Sans Fil')">
+                                <i class="fa fa-cart-plus"></i> Ajouter au panier
+                            </button>
+                        </div>
                     </div>
-                    <div>
-                        <span class="price">79.99 €</span>
-                        <span class="stock">Stock: 15</span>
-                    </div>
-                    <button onclick="addToCart('Casque Sans Fil')">
-                        <i class="fa fa-cart-plus"></i> Ajouter au panier
-                    </button>
-                </div>
-            </div>
 
-            <%% } %>
+                    <% }); %>
+                        <% }; %>
 
-                <!-- Produit 2 -->
-                <div class="card">
+                            <!-- Produit 2 -->
+                            <!-- <div class="card">
                     <img src="https://images.pexels.com/photos/437036/pexels-photo-437036.jpeg" alt="Montre">
                     <div class="card-content">
                         <div class="title">Montre Connectée</div>
@@ -186,10 +193,10 @@
                             <i class="fa fa-cart-plus"></i> Ajouter au panier
                         </button>
                     </div>
-                </div>
+                </div> -->
 
-                <!-- Produit 3 -->
-                <div class="card">
+                            <!-- Produit 3 -->
+                            <!-- <div class="card">
                     <img src="https://images.pexels.com/photos/18105/pexels-photo.jpg" alt="Laptop">
                     <div class="card-content">
                         <div class="title">Ordinateur Portable</div>
@@ -203,10 +210,10 @@
                             <i class="fa fa-cart-plus"></i> Ajouter au panier
                         </button>
                     </div>
-                </div>
+                </div> -->
 
-                <!-- Produit 4 -->
-                <div class="card">
+                            <!-- Produit 4 -->
+                            <!-- <div class="card">
                     <img src="https://images.pexels.com/photos/51383/photo-camera-subject-photographer-51383.jpeg"
                         alt="Appareil Photo">
                     <div class="card-content">
@@ -220,10 +227,10 @@
                             <i class="fa fa-cart-plus"></i> Ajouter au panier
                         </button>
                     </div>
-                </div>
+                </div> -->
 
-                <!-- Produit 5 -->
-                <div class="card">
+                            <!-- Produit 5 -->
+                            <!-- <div class="card">
                     <img src="https://images.pexels.com/photos/930530/pexels-photo-930530.jpeg" alt="Smartphone">
                     <div class="card-content">
                         <div class="title">Smartphone</div>
@@ -236,10 +243,10 @@
                             <i class="fa fa-cart-plus"></i> Ajouter au panier
                         </button>
                     </div>
-                </div>
+                </div> -->
 
-                <!-- Produit 6 -->
-                <div class="card">
+                            <!-- Produit 6 -->
+                            <!-- <div class="card">
                     <img src="https://images.pexels.com/photos/5082581/pexels-photo-5082581.jpeg" alt="Tablette">
                     <div class="card-content">
                         <div class="title">Tablette</div>
@@ -252,7 +259,7 @@
                             <i class="fa fa-cart-plus"></i> Ajouter au panier
                         </button>
                     </div>
-                </div>
+                </div> -->
 
     </div>
 

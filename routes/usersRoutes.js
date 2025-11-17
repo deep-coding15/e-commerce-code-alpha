@@ -1,9 +1,11 @@
 const express = require('express');
 const userRouter = express.Router();
-const {createUser, getAllUsers, getUserById, deleteUser, updateUser} = require('../controllers/userController');
+const {signup, createUser, login, getAllUsers, getUserById, deleteUser, updateUser} = require('../controllers/userController');
 
 /* GET users listing. */
 userRouter.get('/', getAllUsers);
+userRouter.post('/signup', signup);
+userRouter.post('/login', login);
 userRouter.post('/', createUser);
 userRouter.get('/:id', getUserById);
 userRouter.put('/:id', updateUser);

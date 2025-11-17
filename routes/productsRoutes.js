@@ -13,6 +13,16 @@ const {
 
 // Page HTML
 productRouter.get("/", listProducts);
+/* function requireAuth(req, res, next) {
+    if (!req.isAuthenticated()) {
+        return res.redirect('/login');
+    }
+    next();
+}
+
+app.get('/products', requireAuth, (req, res) => {
+    res.render('products/index', { user: req.user });
+}); */
 
 // API
 productRouter.get("/all", getAllProducts); // api/products/all
