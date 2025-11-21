@@ -1,0 +1,23 @@
+<h1>Mon Panier</h1>
+
+<% if (cart.length === 0) { %>
+    <p>Aucun produit dans le panier.</p>
+<% } else { %>
+    <table>
+        <tr>
+            <th>Produit</th>
+            <th>Prix</th>
+            <th>Quantité</th>
+            <th>Total</th>
+        </tr>
+
+        <% cart.forEach(item => { %>
+            <tr>
+                <td><%= item.name %></td>
+                <td><%= item.price %> DHS</td>
+                <td><%= item.quantity %></td>
+                <td><%= item.quantity * item.price %></td>
+            </tr>
+        <% }) %>
+    </table>
+<% } %>

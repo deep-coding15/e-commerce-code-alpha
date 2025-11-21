@@ -133,25 +133,52 @@
 <body>
 
     <header>
-        <div class="logo">
-            <i class="fa fa-store"></i> <strong>Ma Boutique</strong>
-        </div>
-        <nav>
-            <a href="#"><i class="fa fa-home"></i> Accueil</a>
-            <a href="#"><i class="fa fa-box"></i> Mes Commandes</a>
-        </nav>
-        <div class="cart">
-            Bonjour, hello
-            <a href="#" class="panier" id="panier" onclick="panier()"><i class="fa fa-shopping-cart"></i> Panier <span
-                    id="nb-commandes"></span></a>
-            <!-- <a href="#" class="panier" id="panier" data-client-id="<% /*= client._id */ %>" onclick="panier()"><i class="fa fa-shopping-cart"></i> Panier <span
+
+        <!-- Affichage des messages flash -->
+        <% if (messages.success) { %>
+            <div style="color: green; border: 1px solid green; padding: 10px; margin-bottom: 15px;">
+                <%= messages.success %>
+            </div>
+            <% } %>
+
+                <!-- Affichage des messages flash -->
+                <% if (messages.error) { %>
+                    <div style="color: green; border: 1px solid green; padding: 10px; margin-bottom: 15px;">
+                        <%= messages.error %>
+                    </div>
+                    <% } %>
+
+                        <div class="logo">
+                            <i class="fa fa-store"></i> <strong>Ma Boutique</strong>
+                        </div>
+                        <nav>
+                            <a href="#"><i class="fa fa-home"></i> Accueil</a>
+                            <a href="#"><i class="fa fa-box"></i> Mes Commandes</a>
+                        </nav>
+                        <div class="cart">
+                            <% if (user.lastName) { %>
+                                Bonjour, <%= user.lastName %>
+                                    <% } else { %>
+                                        Bonjour, invité
+                                        <!-- Affichage -->
+                                        <% } %>
+
+                                            <a href="#" class="panier" id="panier" onclick="panier()">
+                                                <i class="fa fa-shopping-cart"></i>
+                                                Panier <span id="nb-commandes"></span>
+                                            </a>
+                                            <!-- <a href="#" class="panier" id="panier" data-client-id="<% /*= client._id */ %>" onclick="panier()"><i class="fa fa-shopping-cart"></i> Panier <span
                     id="nb-commandes"></span></a> --> <!-- A implementer apres la fonctionnalité d'authentification -->
-        </div>
+                        </div>
     </header>
 
     <div class="hero">
-        <h2>Bienvenue hello dans notre boutique</h2>
-        <p>Découvrez nos produits électroniques de qualité</p>
+        <% if (user.lastName) { %>
+            <h2>Bienvenue <%= user.lastName %> dans notre boutique</h2>
+            <% } else { %>
+                <h2>Bienvenue invité dans notre boutique</h2>
+                <% } %>
+                    <p>Découvrez nos produits électroniques de qualité</p>
     </div>
 
     <div class="products">
@@ -162,7 +189,7 @@
                     <!-- Produit 1 -->
                     <div class="card">
                         <img src="https://images.pexels.com/photos/374777/pexels-photo-374777.jpeg" alt="Casque">
-                        <div class="card-content">
+                        <div class="card-content" onclick="Voir_Produit('<%= product._id %>')">
                             <div class="title">
                                 <%= product.name %>
                             </div>
@@ -176,7 +203,7 @@
                                 </span>
                                 <span class="stock">Stock: <%= product.stock %></span>
                             </div>
-                            <button onclick="addToCart('Casque Sans Fil')">
+                            <button onclick="event.stopPropagation(); addToCart('<%= product._id %>')">
                                 <i class="fa fa-cart-plus"></i> Ajouter au panier
                             </button>
                         </div>
@@ -187,7 +214,68 @@
     </div>
 
     <script>
-        function addToCart(product) {
+        /* function addToCart(productId) {
+            console.log("id", productId);
+            const url = 'http://localhost:3000/products/cart/add' + productId;
+            fetch(url, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ id: productId })
+            })
+                .then((res) => {
+                    if (!res.ok) {
+                        throw new Error('Erreur réseau ou reponse non valide.')
+                    }
+
+                    return res.json();
+                })
+                .then(data => {
+                    console.log("reponse backend: ", data);
+                    alert('Produit ajouté avec succès');
+                    if (data && data.redirectUrl) {
+                        window.location.href = data.redirectUrl;
+                    }
+
+                })
+                .catch(err => console.error("Erreur addToCart: ", err));
+        }
+ */
+        function addToCart(productId) {
+            console.log("id", productId);
+            // Si le backend utilise le body, l'URL doit être exactement la route POST :
+            const url = 'http://localhost:3000/products/cart/add';
+
+            // Le body contient l'objet JSON avec l'ID et, idéalement, la quantité
+            fetch(url, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    id: productId,
+                    // Ajoutez la quantité si elle est gérée (sinon le backend la mettra par défaut à 1)
+                    quantity: 1
+                })
+            })
+                .then((res) => {
+                    if (!res.ok) {
+                        throw new Error('Erreur réseau ou réponse non valide.');
+                    }
+
+                    return res.json();
+                })
+                .then(data => {
+                    console.log("reponse backend: ", data);
+                    alert('Produit ajouté avec succès');
+
+                    // Gère la redirection si l'URL est fournie par le backend
+                    if (data && data.redirectUrl) {
+                        window.location.href = data.redirectUrl;
+                    }
+                })
+                .catch(err => console.error("Erreur addToCart: ", err));
+        }
+    </script>
+    <script>
+        /* function addToCart(product) {
             let text = document.getElementById('nb-commandes').innerText.trim();
 
             // Si vide → on initialise à 0
@@ -197,18 +285,44 @@
             document.getElementById('nb-commandes').innerText = nb_commandes;
 
             alert(product + " ajouté au panier !");
+        } */
+
+        function addToCart(productId) {
+            const url = 'http://localhost:3000/products/cart/add';
+            fetch(url, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ productId })
+            })
+                .then((res) => res.json())
+                .then(data => console.log(data));
+            //alert(product + " ajouté au panier !");
+            console.log("Ajout du produit ID :", productId);
+
         }
 
         function panier() {
             //const clientId = this.dataset.clientId;
             //fetch(`/api/products/commandes/${clientId}`) // A Implementer apres la fonctionnalité d'authentification
-            fetch(`/api/products/all`)
+            fetch(`http://localhost:3000/products/cart`)
                 .then(res => res.json())
                 .then(data => {
                     console.log("Produits :", data);
                 })
                 .catch(err => console.error(err));
             alert('panier cliqué.');
+        }
+
+        function Voir_Produit(id) {
+            window.location.href = 'http://localhost:3000/products/' + id;
+            /* const url = '/api/products/' + id;
+            fetch(url)
+            .then(res => res.json)
+            .then(data => {
+                console.log("produit: ", data);
+            })
+            .catch(err => console.error(err));
+            alert('voir produit'); */
         }
     </script>
 

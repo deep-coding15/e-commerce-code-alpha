@@ -141,13 +141,13 @@
             <a href="#"><i class="fa fa-box"></i> Mes Commandes</a>
         </nav>
         <div class="cart">
-            Bonjour, hello
-            <a href="#"><i class="fa fa-shopping-cart"></i> Panier</a>
+            Bonjour, <%= lastName %>
+                <a href="#"><i class="fa fa-shopping-cart"></i> Panier</a>
         </div>
     </header>
 
     <div class="hero">
-        <h2>Bienvenue hello dans notre boutique</h2>
+        <h2>Bienvenue <%= lastName %> dans notre boutique</h2>
         <p>Découvrez nos produits électroniques de qualité</p>
     </div>
 
@@ -178,93 +178,13 @@
 
                     <% }); %>
                         <% }; %>
-
-                            <!-- Produit 2 -->
-                            <!-- <div class="card">
-                    <img src="https://images.pexels.com/photos/437036/pexels-photo-437036.jpeg" alt="Montre">
-                    <div class="card-content">
-                        <div class="title">Montre Connectée</div>
-                        <div class="desc">Montre intelligente avec suivi santé, fréquence cardiaque et GPS.</div>
-                        <div>
-                            <span class="price">199.99 €</span>
-                            <span class="stock">Stock: 8</span>
-                        </div>
-                        <button onclick="addToCart('Montre Connectée')">
-                            <i class="fa fa-cart-plus"></i> Ajouter au panier
-                        </button>
-                    </div>
-                </div> -->
-
-                            <!-- Produit 3 -->
-                            <!-- <div class="card">
-                    <img src="https://images.pexels.com/photos/18105/pexels-photo.jpg" alt="Laptop">
-                    <div class="card-content">
-                        <div class="title">Ordinateur Portable</div>
-                        <div class="desc">Laptop puissant pour travail et divertissement. Processeur dernière
-                            génération.</div>
-                        <div>
-                            <span class="price">999.99 €</span>
-                            <span class="stock">Stock: 5</span>
-                        </div>
-                        <button onclick="addToCart('Ordinateur Portable')">
-                            <i class="fa fa-cart-plus"></i> Ajouter au panier
-                        </button>
-                    </div>
-                </div> -->
-
-                            <!-- Produit 4 -->
-                            <!-- <div class="card">
-                    <img src="https://images.pexels.com/photos/51383/photo-camera-subject-photographer-51383.jpeg"
-                        alt="Appareil Photo">
-                    <div class="card-content">
-                        <div class="title">Appareil Photo</div>
-                        <div class="desc">Caméra professionnelle haute résolution. Vidéo 4K, stabilisation.</div>
-                        <div>
-                            <span class="price">649.99 €</span>
-                            <span class="stock">Stock: 12</span>
-                        </div>
-                        <button onclick="addToCart('Appareil Photo')">
-                            <i class="fa fa-cart-plus"></i> Ajouter au panier
-                        </button>
-                    </div>
-                </div> -->
-
-                            <!-- Produit 5 -->
-                            <!-- <div class="card">
-                    <img src="https://images.pexels.com/photos/930530/pexels-photo-930530.jpeg" alt="Smartphone">
-                    <div class="card-content">
-                        <div class="title">Smartphone</div>
-                        <div class="desc">Écran OLED 5G, triple caméra 48MP, charge rapide.</div>
-                        <div>
-                            <span class="price">799.99 €</span>
-                            <span class="stock">Stock: 20</span>
-                        </div>
-                        <button onclick="addToCart('Smartphone')">
-                            <i class="fa fa-cart-plus"></i> Ajouter au panier
-                        </button>
-                    </div>
-                </div> -->
-
-                            <!-- Produit 6 -->
-                            <!-- <div class="card">
-                    <img src="https://images.pexels.com/photos/5082581/pexels-photo-5082581.jpeg" alt="Tablette">
-                    <div class="card-content">
-                        <div class="title">Tablette</div>
-                        <div class="desc">Tablette légère avec stylet inclus. Idéale pour créativité et études.</div>
-                        <div>
-                            <span class="price">449.99 €</span>
-                            <span class="stock">Stock: 10</span>
-                        </div>
-                        <button onclick="addToCart('Tablette')">
-                            <i class="fa fa-cart-plus"></i> Ajouter au panier
-                        </button>
-                    </div>
-                </div> -->
-
     </div>
 
     <script>
         function addToCart(product) {
+            fetch('http://localhost:3000/products')
+                .then((res) => res.json())
+                .then(data => console.log(data));
             alert(product + " ajouté au panier !");
         }
     </script>
