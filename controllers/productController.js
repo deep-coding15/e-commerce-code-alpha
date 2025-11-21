@@ -58,6 +58,12 @@ exports.listProducts = async (req, res) => {
     }
 };
 
+exports.getCarts = (req, res) => {
+    return res.render('carts/index', {
+        cart: req.session.cart
+    });
+}
+
 exports.getProductById = async (req, res) => {
     try {
         const product = await getProductById(req.params.id);
@@ -153,11 +159,7 @@ exports.addToCart = async (req, res) => {
     }
 }
 
-exports.getCarts = (req, res) => {
-    return res.render('/carts/index', {
-        cart: req.session.cart
-    });
-}
+
 
 exports.getCart = (req, res) => {
     const productId = req.params.id;

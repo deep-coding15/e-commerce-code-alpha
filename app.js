@@ -23,6 +23,7 @@ var indexRouter = require('./routes/index');
 const productRoutes = require('./routes/productsRoutes');
 const userRoutes = require('./routes/usersRoutes');
 const orderRoutes = require('./routes/ordersRoutes');
+const cartRoutes = require('./routes/cartRoutes');
 
 var app = express();
 
@@ -136,6 +137,7 @@ app.use('/products', productRoutes);       // Pages HTML
 app.use('/api/products', productRoutes);   // API JSON
 app.use('/api/users', userRoutes);
 app.use('/api/order', orderRoutes);
+app.use('/carts', cartRoutes);
 //app.use('/api/commandes', );
 
 // -----------------------
