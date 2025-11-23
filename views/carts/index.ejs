@@ -331,11 +331,39 @@
             updateTotals();
         }
 
-        function changeQty(id, delta) {
+        /* function changeQty(id, delta) {
             const it = cart.find(i => i.id === id); if (!it) return;
             it.quantity += delta; if (it.quantity < 1) it.quantity = 1; render();
         }
         function removeItem(id) { cart = cart.filter(i => i.id !== id); render(); }
+ */
+        function changeQty(id, delta) {
+            fetch('/carts/update-quantity', {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ id, delta })
+            })
+            .then(res => res.json())
+            .then(data => {
+                console.log("data: ", data);
+                cart = data.cart; //Mise à jour depuis la session
+                render();
+            });
+        }
+
+        function removeItem(id){
+            fetch('/carts/remove-item', {
+                method: "DELETE",
+                headers: {"Content-Type" : "application/json" },
+                body: JSON.stringify({id})
+            })
+            .then(res => res.json())
+            .then(data => {
+                console.log("data: ", data);
+                cart = data.cart;
+                render();
+            })
+        }
 
         function updateTotals() {
             const sub = cart.reduce((s, i) => s + i.price * i.quantity, 0);

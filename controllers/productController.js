@@ -9,6 +9,7 @@ const {
 
 const { fetchAllCommandesProductsByUserId } = require("../services/OrderService");
 const Product = require("../models/Product");
+
 // API → JSON
 exports.getAllProducts = async (req, res) => {
     try {
@@ -139,8 +140,8 @@ exports.addToCart = async (req, res) => {
             message: "Produit ajouté au panier",
             cart: req.session.cart
         }); */
-        return res.status(200).json({ 
-            redirectUrl: '/products', 
+        return res.status(200).json({
+            redirectUrl: '/products',
             message: "Produit ajouté au panier",
             cart: req.session.cart
         });
@@ -167,3 +168,31 @@ exports.getCart = (req, res) => {
 }
 
 
+exports.removeItem = async (req, res) => {
+    var id = req.body.id;
+
+    if (!id) {
+        return res.status(400).json({ error: "Missing id" });
+    }
+
+    req.session.cart = req.session.cart.filter((item) => item.id !== id);
+
+    res.status(200).json({ success: true, cart: req.session.cart });
+}
+
+exports.updateQuantity = async (req, res) => {
+    var id = req.body.id;
+    var delta = req.body.delta; //delta represente l'action : 1 pour incrementer et -1 pour decrementer
+
+    if (!req.session.cart) req.session.cart = [];
+    
+    const item = req.session.cart.find(p => p.id === id);
+
+    if (item) {
+        item.quantity += delta;
+
+        if (item.quantity < 1)
+            item.quantity = 1;
+    }
+    res.status(200).json({ success: true, cart: req.session.cart });
+}
