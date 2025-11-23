@@ -1,20 +1,16 @@
-const Order = require('../models/Order');
-
-// Add a Order
-exports.createOrder = async (req, res) => {
-    try {
-        const order = await Order.create(req.body);
-        res.status(201).json(order);
-    }
-    catch(error) {
-        res.status(400).json({ message: error.message });
-    }
-};
+const {
+    fetchAllOrders,
+    createOrder,
+    getOrderById,
+    updateOrder,
+    deleteOrder,
+    fetchAllOrdersWithDetailsProductsAndUser,
+} = require('../services/OrderService');
 
 // Get all Orders
 exports.getAllOrders = async (req, res) => {
     try{
-        const orders = await Order.find();
+        const orders = await fetchAllOrders();
         res.status(200).json(orders);
     }
     catch(error) {
@@ -22,10 +18,36 @@ exports.getAllOrders = async (req, res) => {
     }
 }
 
+// Page HTML → EJS
+exports.listOrders = async (req, res) => {
+    try {
+        const orders = await fetchAllOrdersWithDetailsProductsAndUser();
+
+        res.render("orders/index", {
+            title: "Liste des Commandes",
+            orders
+        });
+
+    } catch (error) {
+        res.status(500).send("Erreur serveur");
+    }
+};
+
+// Add a Order
+exports.createOrder = async (req, res) => {
+    try {
+        const order = await createOrder(req.body);
+        res.status(201).json(order);
+    }
+    catch(error) {
+        res.status(400).json({ message: error.message });
+    }
+};
+
 // Get a Order
 exports.getOrderById = async (req, res) => {
     try{
-        const order = await Order.findById(req.params.id);
+        const order = await getOrderById(req.params.id);
         if(!order)
             return res.status(400).json({ message: 'Order not found' });
         res.status(200).json(order);
@@ -38,7 +60,7 @@ exports.getOrderById = async (req, res) => {
 // Update a Order
 exports.updateOrder = async (req,res) => {
     try{
-        const updated = await Order.findByIdAndUpdate(req.params.id, req.body, { new: true });
+        const updated = await updateOrder(req.params.id, req.body, { new: true });
         if(!updated)
             return res.status(404).json({ message: 'Order not updated' });
         res.status(200).json(updated);
@@ -51,7 +73,7 @@ exports.updateOrder = async (req,res) => {
 // Delete a Order
 exports.deleteOrder = async (req, res) => {
     try{
-        await Order.findByIdAndDelete(req.params.id);
+        await deleteOrder(req.params.id);
         res.status(200).json({ message: 'Order deleted successfully' });
     }
     catch(error) {

@@ -133,11 +133,13 @@ app.get('/test-products', (req, res) => {
 
 // API / Views routes
 app.use('/', indexRouter);
+app.use('/carts', cartRoutes);
 app.use('/products', productRoutes);       // Pages HTML
+app.use('/orders', orderRoutes);
 app.use('/api/products', productRoutes);   // API JSON
 app.use('/api/users', userRoutes);
 app.use('/api/order', orderRoutes);
-app.use('/carts', cartRoutes);
+
 //app.use('/api/commandes', );
 
 // -----------------------

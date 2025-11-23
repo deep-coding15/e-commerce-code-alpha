@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Mes Commandes — Demo</title>
+    <style>
+        :root {
+            --bg: #f6f7f9;
+            --card: #fff;
+            --muted: #6b7280;
+            --accent: #10b981;
+            --border: #e6e9ee;
+            --primary: #111827;
+            --radius: 12px;
+            --pad: 20px;
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--primary);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 36px auto;
+            padding: 0 20px;
+        }
+
+        .back {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--muted);
+            text-decoration: none;
+            font-weight: 500;
+            margin-bottom: 18px
+        }
+
+        .back svg {
+            opacity: .9
+        }
+
+        h1 {
+            margin: 0 0 6px;
+            font-size: 28px
+        }
+
+        p.subtitle {
+            margin: 0 0 18px;
+            color: var(--muted)
+        }
+
+        .tabs {
+            display: flex;
+            gap: 12px;
+            background: linear-gradient(#fff, #fff);
+            padding: 10px;
+            border-radius: 999px;
+            align-items: center;
+            border: 1px solid var(--border);
+        }
+
+        .tabs button {
+            background: transparent;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 999px;
+            font-weight: 600;
+            color: var(--muted);
+            cursor: pointer
+        }
+
+        .tabs button.active {
+            background: #fff;
+            color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(15, 23, 42, 0.03)
+        }
+
+        .tabs .spacer {
+            flex: 1
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 20px;
+            margin-top: 18px
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px
+        }
+
+        .order-left {
+            flex: 1
+        }
+
+        .order-right {
+            text-align: right;
+            min-width: 160px
+        }
+
+        .order-title {
+            font-weight: 700;
+            margin-bottom: 6px
+        }
+
+        .order-date {
+            color: var(--muted);
+            font-size: 14px
+        }
+
+        .items {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border)
+        }
+
+        .item {
+            display: flex;
+            gap: 14px;
+            align-items: center
+        }
+
+        .thumb {
+            width: 64px;
+            height: 64px;
+            border-radius: 10px;
+            overflow: hidden;
+            flex: 0 0 64px;
+            background: #f3f4f6;
+            display: flex;
+            align-items: center;
+            justify-content: center
+        }
+
+        .thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block
+        }
+
+        .item-info {
+            flex: 1
+        }
+
+        .item-title {
+            font-weight: 700;
+            margin-bottom: 6px
+        }
+
+        .item-meta {
+            color: var(--muted);
+            font-size: 13px
+        }
+
+        .item-price {
+            min-width: 110px;
+            text-align: right;
+            font-weight: 600
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 14px;
+            margin-top: 14px;
+            border-top: 1px solid var(--border);
+            font-weight: 700
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 10px;
+            border-radius: 999px;
+            background: rgba(16, 185, 129, 0.08);
+            color: var(--accent);
+            font-weight: 600
+        }
+
+        .delivery {
+            margin-top: 14px;
+            background: #f3f4f6;
+            padding: 14px;
+            border-radius: 10px;
+            display: flex;
+            gap: 12px;
+            align-items: flex-start
+        }
+
+        .delivery .icon {
+            width: 36px;
+            height: 36px;
+            flex: 0 0 36px;
+            border-radius: 8px;
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border)
+        }
+
+        .delivery p {
+            margin: 0;
+            color: var(--muted)
+        }
+
+        /* small screens */
+        @media (max-width:720px) {
+            .order-header {
+                flex-direction: column;
+                align-items: stretch
+            }
+
+            .order-right {
+                text-align: left
+            }
+
+            .item-price {
+                min-width: 80px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <a class="back" href="/products"> <!--  onclick="event.preventDefault()" -->
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" />
+            </svg>
+            Retour à la boutique
+        </a>
+
+        <h1>Mes Commandes</h1>
+        <p class="subtitle">Vous avez 4 commandes</p>
+
+        <div class="tabs" role="tablist" aria-label="Filtres commandes">
+            <button class="tab-btn active" data-filter="all">Toutes <span
+                    style="margin-left:8px;background:#eef2f7;padding:2px 8px;border-radius:999px;font-weight:700;color:var(--muted);">4</span></button>
+            <button class="tab-btn" data-filter="pending">En attente <span
+                    style="margin-left:8px;color:var(--muted)">1</span></button>
+            <button class="tab-btn" data-filter="preparing">En préparation <span
+                    style="margin-left:8px;color:var(--muted)">1</span></button>
+            <button class="tab-btn" data-filter="shipped">Expédiée <span
+                    style="margin-left:8px;color:var(--muted)">1</span></button>
+            <div class="spacer"></div>
+            <button class="tab-btn" data-filter="delivered">Livrée <span
+                    style="margin-left:8px;color:var(--muted)">1</span></button>
+        </div>
+        <% if (orders.length===0) { %>
+            <p>Aucun produit dans le panier.</p>
+            <% } else { %>
+                <% orders.forEach(order=> { %>
+                    <div class="card" id="order-000001" data-status="delivered">
+                        <div class="order-header">
+                            <div class="order-left">
+                                <div class="order-title">Commande #000001 <%= order.id %>
+                                </div>
+                                <div class="order-date">Passée le 15/11/2024 <%= order.createdAt %>
+                                </div>
+
+                                <div class="items">
+                                    <% var sum=0; order.products.forEach(item=> {
+                                        sum += item.quantity * item.productId.price %>
+
+                                        <div class="item">
+                                            <div class="thumb"><img
+                                                    src="/mnt/data/88a1b60e-8867-4d82-bf41-2a21a43234ef.png"
+                                                    alt="Ordinateur Portable"></div>
+                                            <div class="item-info">
+                                                <div class="item-title">
+                                                    <%= item.productId.name %>
+                                                </div>
+                                                <div class="item-meta">Quantité: <%= item.productId.quantity %>
+                                                        <br>
+                                                        <%= item.productId.price %> MAD / unité</div>
+                                            </div>
+                                            <div class="item-price">
+                                                <%= item.productId.price %> MAD
+                                            </div>
+                                        </div>
+
+                                        <% }); %>
+
+
+
+                                </div>
+
+                            </div>
+
+                            <div class="order-right">
+                                <div class="status-badge">✓ Livrée</div>
+                                <div style="height:12px"></div>
+                                <div style="font-size:18px;font-weight:700">
+                                    <%= order.total %> MAD
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="total-row">
+                            <div style="color:var(--muted)">Total de la commande</div>
+                            <div style="font-weight:700">
+                                <%= order.total %> MAD
+                            </div>
+                        </div>
+
+                        <div class="delivery" style="margin-top:14px">
+                            <div class="icon">🚚</div>
+                            <div>
+                                <div style="font-weight:700;margin-bottom:6px">Informations de livraison</div>
+                                <p>Votre commande a été livrée avec succès !</p>
+                            </div>
+                        </div>
+
+                    </div>
+                    <% }); %>
+
+    </div>
+    <% } %>
+        <script>
+            // Tabs filtering (client-side demo)
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    const filter = btn.getAttribute('data-filter');
+                    const orders = document.querySelectorAll('[id^="order-"]');
+                    orders.forEach(o => {
+                        if (filter === 'all') o.style.display = 'block';
+                        else if (o.dataset.status === filter) o.style.display = 'block';
+                        else o.style.display = 'none';
+                    });
+                });
+            });
+
+            // small enhancement: keyboard accessible tabs
+            const tablist = document.querySelector('.tabs');
+            tablist.addEventListener('keydown', (e) => {
+                const focused = document.activeElement;
+                if (!focused.classList.contains('tab-btn')) return;
+                if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+                    e.preventDefault(); focused.nextElementSibling?.focus();
+                }
+                if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+                    e.preventDefault(); focused.previousElementSibling?.focus();
+                }
+            });
+        </script>
+</body>
+
+</html>

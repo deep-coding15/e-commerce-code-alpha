@@ -152,8 +152,8 @@
                             <i class="fa fa-store"></i> <strong>Ma Boutique</strong>
                         </div>
                         <nav>
-                            <a href="#"><i class="fa fa-home"></i> Accueil</a>
-                            <a href="#"><i class="fa fa-box"></i> Mes Commandes</a>
+                            <a href="/"><i class="fa fa-home"></i> Accueil</a>
+                            <a href="/orders"><i class="fa fa-box"></i> Mes Commandes</a>
                         </nav>
                         <div class="cart">
                             <% if (user.lastName) { %>
@@ -240,10 +240,41 @@
                 .catch(err => console.error("Erreur addToCart: ", err));
         }
  */
+
         function addToCart(productId) {
+            const url = 'http://localhost:3000/carts/add';
+            fetch(url, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ id: productId, quantity: 1 })
+            })
+                .then((res) => {
+                    if (!res.ok) {
+                        throw new Error('Erreur réseau ou reponse non valide.')
+                    }
+
+                    return res.json();
+                })
+                .then(data => {
+                    console.log("reponse backend: ", data);
+                    alert('Produit ajouté avec succès');
+                    if (data && data.redirectUrl) {
+                        window.location.href = data.redirectUrl;
+                    }
+
+                })
+                .catch(err => console.error("Erreur addToCart: ", err));
+
+            //alert(product + " ajouté au panier !");
+            //console.log("Ajout du produit ID :", productId);
+            //console.log("Nombre ajouté du produit ID :", number);
+        }
+
+
+        /* function addToCart(productId) {
             console.log("id", productId);
             // Si le backend utilise le body, l'URL doit être exactement la route POST :
-            const url = 'http://localhost:3000/products/cart/add';
+            const url = 'http://localhost:3000/cart/add';
 
             // Le body contient l'objet JSON avec l'ID et, idéalement, la quantité
             fetch(url, {
@@ -273,7 +304,7 @@
                 })
                 .catch(err => console.error("Erreur addToCart: ", err));
         }
-    </script>
+ */</script>
     <script>
         /* function addToCart(product) {
             let text = document.getElementById('nb-commandes').innerText.trim();
@@ -286,31 +317,32 @@
 
             alert(product + " ajouté au panier !");
         } */
-
-        function addToCart(productId) {
-            const url = 'http://localhost:3000/products/cart/add';
-            fetch(url, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ productId })
-            })
-                .then((res) => res.json())
-                .then(data => console.log(data));
-            //alert(product + " ajouté au panier !");
-            console.log("Ajout du produit ID :", productId);
-
-        }
+        /* 
+                function addToCart(productId) {
+                    const url = 'http://localhost:3000/cart/add';
+                    fetch(url, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ productId })
+                    })
+                        .then((res) => res.json())
+                        .then(data => console.log(data));
+                    //alert(product + " ajouté au panier !");
+                    console.log("Ajout du produit ID :", productId);
+        
+                } */
 
         function panier() {
             //const clientId = this.dataset.clientId;
             //fetch(`/api/products/commandes/${clientId}`) // A Implementer apres la fonctionnalité d'authentification
-            fetch(`http://localhost:3000/products/cart`)
+            window.location.href = '/carts';
+            /* fetch(`http://localhost:3000/cart`)
                 .then(res => res.json())
                 .then(data => {
                     console.log("Produits :", data);
                 })
                 .catch(err => console.error(err));
-            alert('panier cliqué.');
+            alert('panier cliqué.'); */
         }
 
         function Voir_Produit(id) {

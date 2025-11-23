@@ -59,11 +59,8 @@ const {
  */
 // Page HTML
 productRouter.get("/", listProducts);
-productRouter.get('/cart', getCarts);
 
 productRouter.get('/:id', getProductById);
-productRouter.post('/cart/add', addToCart);
-productRouter.get('/cart/:id', getCart);
 
 // Middleware pour protéger les pages
 /* function requireAuth(req, res, next) {
