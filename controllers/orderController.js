@@ -37,7 +37,9 @@ exports.listOrders = async (req, res) => {
 exports.createOrder = async (req, res) => {
     try {
         const order = await createOrder(req.body);
-        res.status(201).json(order);
+        req.session.cart = [];
+        var cart = req.session.cart;
+        res.status(201).json({order, cart});
     }
     catch(error) {
         res.status(400).json({ message: error.message });

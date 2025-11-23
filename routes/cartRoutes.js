@@ -5,14 +5,19 @@ const {
     getCart, 
     addToCart,
     removeItem,
-    updateQuantity
+    updateQuantity,
 } = require('../controllers/productController');
+
+const {
+    createOrder
+} = require('../controllers/orderController');
 
 cartRouter.get('/', getCarts);
 cartRouter.post('/add', addToCart);
 cartRouter.get('/all', getCarts);
 cartRouter.post('/update-quantity', updateQuantity);
 cartRouter.delete('/remove-item', removeItem);
+cartRouter.post('/checkout', createOrder);
 
 cartRouter.get('/:id', getCart);
 

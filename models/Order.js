@@ -1,7 +1,7 @@
 const mongoose = require('mongoose');
 
 const orderSchema = new mongoose.Schema({
-    id: { type: Number, required: true },
+    /* id: { type: Number, required: true }, */
     userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
     products: [{
         productId: { type: mongoose.Schema.Types.ObjectId, ref: 'Product' },
