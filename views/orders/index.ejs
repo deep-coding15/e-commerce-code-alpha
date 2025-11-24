@@ -249,11 +249,12 @@
         </a>
 
         <h1>Mes Commandes</h1>
-        <p class="subtitle">Vous avez 4 commandes</p>
+        <p class="subtitle">Vous avez <span class="nb-commandes"></span> commandes</p>
 
         <div class="tabs" role="tablist" aria-label="Filtres commandes">
             <button class="tab-btn active" data-filter="all">Toutes <span
-                    style="margin-left:8px;background:#eef2f7;padding:2px 8px;border-radius:999px;font-weight:700;color:var(--muted);">4</span></button>
+                    style="margin-left:8px;background:#eef2f7;padding:2px 8px;border-radius:999px;font-weight:700;color:var(--muted);">
+                    <span class="nb-commandes"></span> </span></button>
             <button class="tab-btn" data-filter="pending">En attente <span
                     style="margin-left:8px;color:var(--muted)">1</span></button>
             <button class="tab-btn" data-filter="preparing">En préparation <span
@@ -267,102 +268,133 @@
         <% if (orders.length===0) { %>
             <p>Aucun produit dans le panier.</p>
             <% } else { console.log(orders); %>
-                <% orders.forEach( order => { %>
+                <% orders.forEach( order=> { %>
                     <div class="card" id="order-000001" data-status="delivered">
                         <div class="order-header">
                             <div class="order-left">
-                                <div class="order-title">Commande #000001 <%= order.id %>
+                                <div class="order-title">Commande <%= order.id %>
                                 </div>
-                                <div class="order-date">Passée le 15/11/2024 <%= order.createdAt %>
+                                <div class="order-date">Passée le <span class="createdAt"
+                                        data-createdAt="<%= (order.createdAt) %>"></span>
                                 </div>
 
                                 <div class="items">
                                     <% var sum=0; console.log("products order: ", order.products); order.products.forEach( item => {
                                         sum += item.quantity * item.price %>
 
-                                        <div class="item">
-                                            <div class="thumb"><img
-                                                    src="/mnt/data/88a1b60e-8867-4d82-bf41-2a21a43234ef.png"
-                                                    alt="Ordinateur Portable"></div>
-                                            <div class="item-info">
-                                                <div class="item-title">
-                                                    <%= item.name %>
-                                                </div>
-                                                <div class="item-meta">Quantité: <%= item.quantity %>
-                                                        <br>
-                                                        <%= item.price %> MAD / unité</div>
+                                        <div class=" item">
+                                        <div class="thumb"><img src="/mnt/data/88a1b60e-8867-4d82-bf41-2a21a43234ef.png"
+                                                alt="Ordinateur Portable"></div>
+                                        <div class="item-info">
+                                            <div class="item-title">
+                                                <%= item.name %>
                                             </div>
-                                            <div class="item-price">
-                                                <%= item.price %> MAD
-                                            </div>
+                                            <div class="item-meta">Quantité: <%= item.quantity %>
+                                                    <br>
+                                                    <%= item.price %> MAD / unité</div>
                                         </div>
-
-                                        <% }); %>
-
-
-
+                                        <div class="item-price">
+                                            <%= item.price %> MAD
+                                        </div>
                                 </div>
+
+                                <% }); %>
+
+
 
                             </div>
 
-                            <div class="order-right">
-                                <div class="status-badge">✓ Livrée</div>
-                                <div style="height:12px"></div>
-                                <div style="font-size:18px;font-weight:700">
-                                    <%= order.total %> MAD
-                                </div>
-                            </div>
                         </div>
 
-                        <div class="total-row">
-                            <div style="color:var(--muted)">Total de la commande</div>
-                            <div style="font-weight:700">
+                        <div class="order-right">
+                            <div class="status-badge">✓ Livrée</div>
+                            <div style="height:12px"></div>
+                            <div style="font-size:18px;font-weight:700">
                                 <%= order.total %> MAD
                             </div>
                         </div>
-
-                        <div class="delivery" style="margin-top:14px">
-                            <div class="icon">🚚</div>
-                            <div>
-                                <div style="font-weight:700;margin-bottom:6px">Informations de livraison</div>
-                                <p>Votre commande a été livrée avec succès !</p>
-                            </div>
-                        </div>
-
                     </div>
-                    <% }); %>
+
+                    <div class="total-row">
+                        <div style="color:var(--muted)">Total de la commande</div>
+                        <div style="font-weight:700">
+                            <%= order.total %> MAD
+                        </div>
+                    </div>
+
+                    <div class="delivery" style="margin-top:14px">
+                        <div class="icon">🚚</div>
+                        <div>
+                            <div style="font-weight:700;margin-bottom:6px">Informations de livraison</div>
+                            <p>Votre commande a été livrée avec succès !</p>
+                        </div>
+                    </div>
 
     </div>
-    <% } %>
-        <script>
-            // Tabs filtering (client-side demo)
-            document.querySelectorAll('.tab-btn').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-                    btn.classList.add('active');
-                    const filter = btn.getAttribute('data-filter');
-                    const orders = document.querySelectorAll('[id^="order-"]');
-                    orders.forEach(o => {
-                        if (filter === 'all') o.style.display = 'block';
-                        else if (o.dataset.status === filter) o.style.display = 'block';
-                        else o.style.display = 'none';
+    <% }); %>
+
+        </div>
+        <% } %>
+            <script>
+                function formatDateTime(date = new Date()) {
+                    const pad = n => n.toString().padStart(2, '0');
+                    const day = pad(date.getDate());
+                    const month = pad(date.getMonth() + 1);
+                    const year = date.getFullYear();
+                    const hours = pad(date.getHours());
+                    const minutes = pad(date.getMinutes());
+                    return `${day}/${month}/${year} ${hours}:${minutes}`;
+                }</script>
+            <script>
+                let orders = <% - JSON.stringify(orders) %>;
+            </script>
+            <script>
+                window.addEventListener('DOMContentLoaded', () => {
+                    const nbCmdEls = document.querySelectorAll('.nb-commandes');
+                    if (nbCmdEls.length > 0 && typeof orders !== 'undefined') {
+                        nbCmdEls.forEach(item => {
+                            item.innerText = orders.length;
+                        });
+                    }
+
+                    const createdAtEls = document.querySelectorAll('.createdAt');
+                    if (createdAtEls.length > 0) {
+                        createdAtEls.forEach(item => {
+                            item.innerText = formatDateTime(item.dataset.createdAt);
+                        });
+                    }
+
+                    
+
+                    // Tabs filtering (client-side demo)
+                    document.querySelectorAll('.tab-btn').forEach(btn => {
+                        btn.addEventListener('click', () => {
+                            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                            btn.classList.add('active');
+                            const filter = btn.getAttribute('data-filter');
+                            const orders = document.querySelectorAll('[id^="order-"]');
+                            orders.forEach(o => {
+                                if (filter === 'all') o.style.display = 'block';
+                                else if (o.dataset.status === filter) o.style.display = 'block';
+                                else o.style.display = 'none';
+                            });
+                        });
+                    });
+
+                    // small enhancement: keyboard accessible tabs
+                    const tablist = document.querySelector('.tabs');
+                    tablist.addEventListener('keydown', (e) => {
+                        const focused = document.activeElement;
+                        if (!focused.classList.contains('tab-btn')) return;
+                        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+                            e.preventDefault(); focused.nextElementSibling?.focus();
+                        }
+                        if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+                            e.preventDefault(); focused.previousElementSibling?.focus();
+                        }
                     });
                 });
-            });
-
-            // small enhancement: keyboard accessible tabs
-            const tablist = document.querySelector('.tabs');
-            tablist.addEventListener('keydown', (e) => {
-                const focused = document.activeElement;
-                if (!focused.classList.contains('tab-btn')) return;
-                if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
-                    e.preventDefault(); focused.nextElementSibling?.focus();
-                }
-                if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
-                    e.preventDefault(); focused.previousElementSibling?.focus();
-                }
-            });
-        </script>
+            </script>
 </body>
 
 </html>
