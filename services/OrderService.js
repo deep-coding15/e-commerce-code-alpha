@@ -9,11 +9,12 @@ async function fetchAllOrders() {
 }
 
 async function fetchAllOrdersWithDetailsProductsAndUser(){
-    const orders = await Order.find()
+    const orders = await Order.find().sort({'createdAt' : 'desc'})
     .populate('userId')   // si tu veux aussi les infos utilisateur
     .populate('products.productId'); // récupère tous les détails produits
     return orders;
 }
+
 async function fetchAllOrdersWithDetailsProducts(){
     const orders = await Order.find()
     .populate('userId')   // si tu veux aussi les infos utilisateur
@@ -23,6 +24,10 @@ async function fetchAllOrdersWithDetailsProducts(){
 
 async function createOrder(params) {
     return await Order.create(params);
+}
+
+async function saveOrder(params){
+    return await Order.save();
 }
 
 async function insertMany(params){

@@ -266,8 +266,8 @@
         </div>
         <% if (orders.length===0) { %>
             <p>Aucun produit dans le panier.</p>
-            <% } else { %>
-                <% orders.forEach(order=> { %>
+            <% } else { console.log(orders); %>
+                <% orders.forEach( order => { %>
                     <div class="card" id="order-000001" data-status="delivered">
                         <div class="order-header">
                             <div class="order-left">
@@ -277,8 +277,8 @@
                                 </div>
 
                                 <div class="items">
-                                    <% var sum=0; order.products.forEach(item=> {
-                                        sum += item.quantity * item.productId.price %>
+                                    <% var sum=0; console.log("products order: ", order.products); order.products.forEach( item => {
+                                        sum += item.quantity * item.price %>
 
                                         <div class="item">
                                             <div class="thumb"><img
@@ -286,14 +286,14 @@
                                                     alt="Ordinateur Portable"></div>
                                             <div class="item-info">
                                                 <div class="item-title">
-                                                    <%= item.productId.name %>
+                                                    <%= item.name %>
                                                 </div>
-                                                <div class="item-meta">Quantité: <%= item.productId.quantity %>
+                                                <div class="item-meta">Quantité: <%= item.quantity %>
                                                         <br>
-                                                        <%= item.productId.price %> MAD / unité</div>
+                                                        <%= item.price %> MAD / unité</div>
                                             </div>
                                             <div class="item-price">
-                                                <%= item.productId.price %> MAD
+                                                <%= item.price %> MAD
                                             </div>
                                         </div>
 
